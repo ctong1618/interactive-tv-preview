@@ -42,12 +42,9 @@ const MAP_DRAWING = `
 <circle cx="597.8" cy="198" r="6" fill="var(--m-tree)"/><circle cx="596" cy="196.2" r="3" fill="var(--m-tree2)"/>
 <circle cx="554" cy="229.2" r="6" fill="var(--m-tree)"/><circle cx="552.2" cy="227.4" r="3" fill="var(--m-tree2)"/>
 <path d="M269 405L213.5 379.1A61.2 61.2 0 0 1 284.8 345.9Z" fill="var(--m-cream)"/>
-<path d="M245.7 392.6A26.4 26.4 0 0 1 274.5 379.2" fill="none" stroke="var(--m-sand)" stroke-width="1.6"/>
-<path d="M239.9 389.5A33 33 0 0 1 275.9 372.7" fill="none" stroke="var(--m-sand)" stroke-width="1.6"/>
-<path d="M234 386.4A39.6 39.6 0 0 1 277.2 366.3" fill="none" stroke="var(--m-sand)" stroke-width="1.6"/>
-<path d="M228.2 383.3A46.2 46.2 0 0 1 278.6 359.8" fill="none" stroke="var(--m-sand)" stroke-width="1.6"/>
-<path d="M222.4 380.2A52.8 52.8 0 0 1 280 353.4" fill="none" stroke="var(--m-sand)" stroke-width="1.6"/>
-<path d="M216.6 377.1A59.4 59.4 0 0 1 281.3 346.9" fill="none" stroke="var(--m-sand)" stroke-width="1.6"/>
+<path d="M242.5 390.9A30 30 0 0 1 275.2 375.7" fill="none" stroke="var(--m-sand)" stroke-width="1.6"/>
+<path d="M230.9 384.7A43.2 43.2 0 0 1 278 362.7" fill="none" stroke="var(--m-sand)" stroke-width="1.6"/>
+<path d="M219.2 378.5A56.4 56.4 0 0 1 280.7 349.8" fill="none" stroke="var(--m-sand)" stroke-width="1.6"/>
 <circle cx="269" cy="405" r="16.2" fill="var(--m-sand)"/>
 <ellipse cx="289.4" cy="430.8" rx="7.8" ry="4.8" fill="var(--m-water)"/>
 <circle cx="191" cy="348" r="6" fill="var(--m-tree)"/><circle cx="189.2" cy="346.2" r="3" fill="var(--m-tree2)"/>
