@@ -108,16 +108,29 @@ q{quotes:none}
 .few .txt{justify-content:flex-start;padding:24px 28px}
 .few q{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:26px;line-height:1.35;margin-top:18px}
 
-/* One person */
-.person{flex:1;min-height:0;display:grid;grid-template-columns:660px 1fr}
+/* One person: a band at the top, then the rest of the department */
+.person{flex:none;height:340px;display:grid;grid-template-columns:290px 1fr}
 div.person{background:#fff;border-radius:16px;overflow:hidden}
 .person .ph{height:100%}
-.person .txt{padding:56px 72px;display:flex;flex-direction:column}
-.person h1{font-size:80px}
-.person .role{font-size:38px;line-height:1.3;margin-top:18px}
-.person .dept{font:600 34px var(--head);color:var(--blue);margin-top:12px}
-.person blockquote{margin:auto 0;padding-top:24px;font:500 50px/1.4 var(--head);white-space:pre-line;text-wrap:pretty}
-.person cite{display:block;font:500 32px var(--body);color:var(--muted);margin-top:20px}
+.person .txt{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:0 56px}
+.person h1{font-size:62px}
+.person .role{font-size:32px;line-height:1.3;margin-top:14px}
+.person .dept{font:600 30px var(--head);color:var(--blue);margin-top:8px}
+.person blockquote{font:500 34px/1.4 var(--head);white-space:pre-line;text-wrap:pretty;border-left:6px solid var(--gold);padding-left:32px}
+.person cite{display:block;font:500 24px var(--body);color:var(--muted);margin-top:12px}
+.person.roomy{flex:1;height:auto;min-height:0;grid-template-columns:400px 1fr}
+.person.roomy h1{font-size:72px}
+.person.roomy blockquote{font-size:40px}
+.roomy+.colleagues{flex:none}
+.roomy+.colleagues .cgrid{flex:none;height:110px}
+.colleagues{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:28px}
+.colleagues h2{flex:none;font:700 32px/1.2 var(--head);margin-bottom:16px}
+.colleagues h2 span{color:var(--blue);font-weight:600;margin-left:12px}
+.cgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px 16px}
+.cgrid .row .ph{width:76px}
+.cgrid .row .txt{padding:4px 18px}
+.cgrid .row .name{font:600 24px/1.15 var(--head);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cgrid .row .role{font-size:19px;margin-top:4px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 
 /* Staff directory */
 .rows{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,1fr);gap:16px 20px}
@@ -228,4 +241,4 @@ div.person{background:#fff;border-radius:16px;overflow:hidden}
 .community .cpic{flex:none;height:400px;margin:-20px -24px 36px;border-radius:12px;background:#cdd2e4;display:grid;place-items:center;font:600 30px var(--head);color:#6b7290}
 
 /* Public preview only */
-#sample{position:absolute;right:24px;bottom:44px;background:var(--red);color:#fff;font:600 24px var(--body);padding:8px 18px;border-radius:8px;pointer-events:none}
+#sample{position:absolute;left:50%;transform:translateX(-50%);bottom:44px;background:var(--red);color:#fff;font:600 24px var(--body);padding:8px 18px;border-radius:8px;pointer-events:none}

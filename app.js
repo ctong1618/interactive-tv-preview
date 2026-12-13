@@ -189,10 +189,19 @@ const SCREENS = {
 
   person(p) {
     const team = STAFF[p.dept.id], at = team.indexOf(p);
-    usePager(at, team.length, step => { here().arg = team[at + step]; render(); });
-    return [el('div', 'person', photo(p), el('div', 'txt',
-      el('h1', '', fullName(p)), el('div', 'role', p.role), el('div', 'dept', p.dept.en + ' ', zh(p.dept.zh)),
-      p.quote && el('blockquote', '', p.quote, p.by && el('cite', '', p.by))))];
+    const show = o => { here().arg = o; render(); };  // stays one step from where they came, for Back
+    usePager(at, team.length, step => show(team[at + step]));
+    const others = team.filter(o => o !== p);
+    const grid = el('div', 'cgrid', ...others.map(o =>
+      button('row', () => show(o), photo(o), el('div', 'txt', el('div', 'name', fullName(o)), el('div', 'role', o.role)))));
+    const roomy = others.length <= 4;  // a small team: one row of colleagues, a larger profile
+    grid.style.gridTemplateRows = `repeat(${roomy ? 1 : Math.max(4, Math.ceil(others.length / 4))}, 1fr)`;
+    return [
+      el('div', 'person' + (roomy ? ' roomy' : ''), photo(p), el('div', 'txt',
+        el('div', '', el('h1', '', fullName(p)), el('div', 'role', p.role), el('div', 'dept', p.dept.en + ' ', zh(p.dept.zh))),
+        p.quote && el('blockquote', '', p.quote, p.by && el('cite', '', p.by)))),
+      ...(others.length ? [el('div', 'colleagues', el('h2', '', 'Also in ' + p.dept.en, zh(p.dept.zh)), grid)] : []),
+    ];
   },
 
   directory(letter) {
