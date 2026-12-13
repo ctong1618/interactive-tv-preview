@@ -75,6 +75,8 @@ const MAP_DRAWING = `
 <circle cx="254.6" cy="260.4" r="26.4" fill="var(--m-coral)"/>
 <path d="M245.6 231.6L263.6 231.6L263.6 289.2L245.6 289.2Z" fill="var(--m-path)"/>
 <text class="map-label" text-anchor="middle" dominant-baseline="middle" transform="rotate(1.7 368 127.2)"><tspan x="368" y="127.2">Block F</tspan></text>
+<text class="map-label" text-anchor="middle" dominant-baseline="middle" transform="rotate(-8.7 354.2 276)"><tspan x="354.2" y="276">Block B</tspan></text>
+<text class="map-label" text-anchor="middle" dominant-baseline="middle" transform="rotate(1.2 171.8 146.4)"><tspan x="171.8" y="146.4">Block G</tspan></text>
 <text class="map-label" text-anchor="middle" dominant-baseline="middle"><tspan x="543.8" y="88.8">Block E</tspan></text>
 <text class="map-label small" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 635 150)"><tspan x="635" y="150">Block D</tspan></text>
 <text class="map-label dark" text-anchor="middle" dominant-baseline="middle" transform="rotate(-9 390.2 418.8)"><tspan x="390.2" y="418.8">Parade Square</tspan></text>
@@ -92,11 +94,13 @@ const MAP_HERE_AT = [22, 465];   // top-left of the "You are here" box
 // lines: what is there, one entry per line. Chinese names are drafts to be checked.
 const PLACES = [
   { id: 'blocka', en: 'Block A',            zh: 'A座',        pin: [208, 455], lines: ['General Office'] },
-  { id: 'foyer',  en: 'Foyer',              zh: '前厅',       pin: [360, 482], lines: ['Main entrance'] },
-  { id: 'parade', en: 'Parade Square',      zh: '集合广场',   pin: [463, 366], lines: [] },
-  { id: 'hall',   en: 'Canteen & Hall',     zh: '食堂与礼堂', pin: [578, 336], lines: ['Level 1: Canteen', 'Level 2: Hall'] },
-  { id: 'blockf', en: 'Block F',            zh: 'F座',        pin: [450, 136], lines: ['Green House'] },
-  { id: 'blocke', en: 'Block E',            zh: 'E座',        pin: [625, 103], lines: [] },
+  { id: 'blockb', en: 'Block B',            zh: 'B座',        pin: [432, 264], lines: ['Science labs', 'Food labs'] },
   { id: 'blockd', en: 'Block D',            zh: 'D座',        pin: [660, 214], lines: ['Bibliotheca@NH 开卷楼', 'Arts Loft'] },
+  { id: 'blocke', en: 'Block E',            zh: 'E座',        pin: [625, 103], lines: [] },
+  { id: 'blockf', en: 'Block F',            zh: 'F座',        pin: [450, 136], lines: ['Green House'] },
+  { id: 'blockg', en: 'Block G',            zh: 'G座',        pin: [233, 163], lines: [] },
+  { id: 'hall',   en: 'Canteen & Hall',     zh: '食堂与礼堂', pin: [578, 336], lines: ['Level 1: Canteen', 'Level 2: Hall'] },
+  { id: 'foyer',  en: 'Foyer',              zh: '前厅',       pin: [360, 482], lines: ['Main entrance'] },
   { id: 'ish',    en: 'Indoor Sports Hall', zh: '室内体育馆', pin: [810, 397], lines: [] },
+  { id: 'parade', en: 'Parade Square',      zh: '集合广场',   pin: [463, 366], lines: [] },
 ];
