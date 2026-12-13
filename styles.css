@@ -1,0 +1,158 @@
+/* Drawn on a fixed 1920 x 1080 stage that app.js scales to the screen.
+   Light surfaces on purpose: the TV stands in a bright spot with strong reflections. */
+:root{
+  --ink:#16191c; --muted:#4d555d; --blue:#2f2f96; --blue-dark:#23236f; --tint:#e3e6f2; --line:#c6cbe0; --red:#a82329;
+  --head:'Inter Tight','Noto Sans SC','Microsoft YaHei',sans-serif;
+  --body:Inter,'Noto Sans SC','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%;overflow:hidden;background:#cfd3e3}
+body{font-family:var(--body);color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;text-align:left;padding:0;cursor:pointer}
+button:focus-visible{outline:6px solid var(--red);outline-offset:-6px}
+svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--tint);display:flex;flex-direction:column}
+#screen{flex:1;min-height:0;display:flex;flex-direction:column;padding:44px 64px 36px}
+#screen.in>*{animation:in .22s ease-out}
+@keyframes in{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Headings: English and Chinese side by side */
+h1{font:700 64px/1.1 var(--head);letter-spacing:-.015em}
+h1 span{color:var(--blue);font-weight:600;letter-spacing:0;margin-left:20px;white-space:nowrap}
+.top{display:flex;align-items:center;justify-content:space-between;gap:40px;margin-bottom:32px;flex:none}
+.sub{font-size:30px;color:var(--muted)}
+
+/* Anything that can be touched */
+.tile,.card,.row{background:#fff;border-radius:16px}
+.tile,button.card,.row{transition:transform .12s,background .12s}
+.tile:active,button.card:active,.row:active{transform:scale(.975);background:#f2f3fb}
+
+/* Welcome */
+#screen.welcome{padding:0}
+.hello{flex:1;display:grid;grid-template-columns:1100px 1fr;background:#fff}
+.hello .pic{background:url(campus.jpg) center/cover}
+.hello .side{display:flex;flex-direction:column;padding:64px 64px 72px}
+.school{display:flex;align-items:center;gap:24px;font:700 36px/1.2 var(--head)}
+.school img{width:104px;height:100px;object-fit:contain;mix-blend-mode:multiply}
+.school span{display:block;color:var(--blue);font-weight:600}
+.hello .zh{font:700 290px/1.1 var(--head);color:var(--blue);margin-top:auto;margin-left:-12px;white-space:nowrap}
+.hello .en{font:700 116px/1 var(--head);letter-spacing:-.025em;margin:16px 0 auto}
+.begin{background:var(--blue);color:#fff;border-radius:16px;padding:38px 44px;font:600 46px/1.25 var(--head);display:flex;align-items:center;justify-content:space-between}
+.begin span{display:block;font-size:38px}
+.begin svg{width:64px;height:64px}
+
+/* Home */
+.clock{text-align:right;font:700 60px/1 var(--head);font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock small{display:block;font:500 28px/1.2 var(--body);margin-top:8px}
+.homegrid{flex:1;min-height:0;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:24px}
+.tile{display:flex;flex-direction:column;padding:32px 36px}
+.tile .zh{font:700 56px/1.2 var(--head);color:var(--blue)}
+.tile .en{font:600 36px/1.2 var(--head);margin-top:10px}
+.tile .note{font-size:26px;line-height:1.35;color:var(--muted);margin-top:12px}
+.tile.big{justify-content:flex-end;grid-row:1/3;background:var(--blue);color:#fff}
+.tile.big .zh{color:#fff;font-size:124px}
+.tile.big .en{font-size:60px}
+.tile.big .note{color:#e3e6f2;font-size:30px}
+.tile.big:active{background:var(--blue-dark)}
+.today{flex:none;margin-top:24px;border:3px dashed #8f97bd;border-radius:16px;padding:22px 36px;font-size:30px;color:var(--muted);display:flex;gap:28px;align-items:baseline}
+.today b{font:700 36px var(--head);color:var(--ink);white-space:nowrap}
+
+/* Our People: School Leaders, then departments */
+.depts{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:.7fr 1fr 1fr;gap:24px}
+.depts .tile{padding:26px 28px}
+.depts .zh{font-size:46px}
+.depts .en{font-size:32px}
+.depts .note{margin-top:auto}
+.depts .tile:first-child{grid-column:1/-1;background:var(--blue);color:#fff;flex-direction:row;align-items:center;justify-content:flex-start;gap:36px;padding:0 44px}
+.depts .tile:first-child:active{background:var(--blue-dark)}
+.depts .tile:first-child>*{margin:0}
+.depts .tile:first-child .zh{color:#fff;font-size:72px}
+.depts .tile:first-child .en{font-size:52px}
+.depts .tile:first-child .note{color:#e3e6f2;margin-left:auto;font-size:30px}
+.tile.soon{background:#f1f2f8}
+.tile.soon .zh{color:var(--muted)}
+
+/* Photo, or a neutral placeholder until there is one */
+.ph{position:relative;overflow:hidden;background:#cdd2e4;flex:none}
+.ph svg{position:absolute;left:0;bottom:0;width:100%;height:92%;fill:#fff;stroke:none}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+
+/* People grids: "few" up to 4, "some" up to 6, "many" up to 12 on a page */
+.grid{flex:1;min-height:0;display:grid;gap:24px}
+.card{display:flex;overflow:hidden}
+.card .txt{display:flex;flex-direction:column;justify-content:center;padding:18px 24px;flex:1}
+.card .name{font:700 31px/1.15 var(--head);text-wrap:balance}
+.card .role{font-size:23px;line-height:1.28;color:var(--muted);margin-top:8px}
+.card q{display:none}
+q{quotes:none}
+.many{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)}
+.many .ph{width:164px}
+.some{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)}
+.some .ph{width:240px}
+.some .name,.few .name{font-size:38px}
+.some .role,.few .role{font-size:28px}
+.few{grid-template-columns:repeat(4,1fr)}
+.few .card{flex-direction:column}
+.few .ph{height:440px}
+.few .txt{justify-content:flex-start;padding:24px 28px}
+.few q{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:26px;line-height:1.35;margin-top:18px}
+
+/* One person */
+.person{flex:1;min-height:0;display:grid;grid-template-columns:660px 1fr}
+div.person{background:#fff;border-radius:16px;overflow:hidden}
+.person .ph{height:100%}
+.person .txt{padding:56px 72px;display:flex;flex-direction:column}
+.person h1{font-size:80px}
+.person .role{font-size:38px;line-height:1.3;margin-top:18px}
+.person .dept{font:600 34px var(--head);color:var(--blue);margin-top:12px}
+.person blockquote{margin:auto 0;padding-top:24px;font:500 50px/1.4 var(--head);white-space:pre-line;text-wrap:pretty}
+.person cite{display:block;font:500 32px var(--body);color:var(--muted);margin-top:20px}
+
+/* Staff directory */
+.rows{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,1fr);gap:16px 20px}
+.row{display:flex;align-items:center;overflow:hidden}
+.row .ph{width:104px;align-self:stretch}
+.row .txt{padding:8px 22px}
+.row .name{font:500 31px/1.15 var(--head)}
+.row .name b{font-weight:700;color:var(--blue)}
+.row .role{font-size:24px;color:var(--muted);margin-top:6px}
+.letters{flex:none;display:grid;grid-template-columns:116px repeat(26,1fr);gap:6px;margin-top:24px}
+.letters button{height:84px;border-radius:10px;background:#fff;text-align:center;font:700 34px var(--head)}
+.letters button:first-child{font-size:27px;line-height:1.1}
+.letters button:disabled{background:none;color:#9097ad;font-weight:500;cursor:default}
+.letters button.on{background:var(--blue);color:#fff}
+
+/* Alumni, video and "coming soon" */
+.alumni{flex:1;min-height:0;display:grid;grid-template-columns:1fr 720px;gap:32px}
+#screen.alumni{display:flex;gap:0}
+.frame{flex:1;border-radius:16px;background:#cdd2e4;display:grid;place-content:center;text-align:center;gap:14px;font:600 42px/1.3 var(--head);padding:40px}
+.frame small{font:500 30px/1.4 var(--body);color:#39414a}
+.list{background:#fff;border-radius:16px;padding:20px 36px;display:flex;flex-direction:column;justify-content:space-between}
+.list h2{font:600 26px var(--head);color:var(--blue);padding-top:6px}
+.list div{display:flex;justify-content:space-between;align-items:baseline;gap:24px;font:600 29px/1.2 var(--head);border-top:2px solid var(--tint);padding-top:7px}
+.list div span{font:500 24px var(--body);color:var(--muted);white-space:nowrap}
+.player{flex:1;min-height:0;display:flex}
+.player video{width:100%;height:100%;border-radius:16px;background:#000}
+
+/* Bottom bar: in the same place on every screen, and low enough for everyone to reach */
+#nav{flex:none;height:128px;background:#fff;border-top:3px solid var(--line);display:flex;align-items:center;gap:20px;padding:0 64px}
+#nav button{height:88px;border-radius:14px;background:var(--tint);display:flex;align-items:center;gap:16px;padding:0 36px 0 28px;font:600 34px var(--head)}
+#nav button span{color:var(--blue)}
+#nav svg{width:40px;height:40px}
+#nav button:active{background:var(--line)}
+#pager{margin-left:auto;display:flex;align-items:center;gap:20px}
+#nav #pager button{width:140px;justify-content:center;padding:0;background:var(--blue);color:#fff}
+#nav #pager button:active{background:var(--blue-dark)}
+#nav #pager button:disabled{background:var(--tint);color:#9097ad;cursor:default}
+#count{min-width:150px;text-align:center;font:600 34px var(--head);font-variant-numeric:tabular-nums}
+
+/* "Still there?" */
+#idle{position:absolute;inset:0;background:var(--tint);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;font-size:42px;text-align:center}
+#idle b{font:700 84px/1.2 var(--head)}
+#idle b span{color:var(--blue)}
+#left{font:700 120px/1 var(--head);color:var(--red);font-variant-numeric:tabular-nums}
+
+/* Public preview only */
+#sample{position:absolute;left:50%;transform:translateX(-50%);bottom:44px;background:var(--red);color:#fff;font:600 24px var(--body);padding:8px 18px;border-radius:8px;pointer-events:none}
