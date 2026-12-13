@@ -179,11 +179,14 @@ const SCREENS = {
     }
     const here_ = PLACES.find(p => p.id === MAP_HERE);
     if (here_) {
-      const [x, y] = here_.pin, mark = svgEl('g', { class: 'here', transform: `translate(${x - 112} ${y + 46})` });
-      const label = svgEl('text', { x: 10, y: 26 });
-      label.textContent = 'You are here 您在这里';
-      mark.append(svgEl('rect', { width: 224, height: 38, rx: 8 }), label);
-      svg.append(mark);
+      // A box in open space, joined to the pin by a short line
+      const [px, py] = here_.pin, [bx, by] = MAP_HERE_AT, mark = svgEl('g', { class: 'here' });
+      const en = svgEl('text', { x: bx + 14, y: by + 27 }), zhText = svgEl('text', { x: bx + 14, y: by + 53, class: 'zh' });
+      en.textContent = 'You are here'; zhText.textContent = '您在这里';
+      mark.append(svgEl('path', { class: 'link', d: `M${bx + 140} ${by + 32}L${px} ${py + 2}` }),
+        svgEl('circle', { class: 'dot', cx: px, cy: py + 2, r: 6 }),
+        svgEl('rect', { x: bx, y: by, width: 140, height: 66, rx: 10 }), en, zhText);
+      svg.insertBefore(mark, svg.querySelector('.pin'));  // under the pins, so the pin stays easy to tap
     }
     const list = el('div', 'places', ...PLACES.map(p => button('place' + (p.id === selected ? ' sel' : ''), () => pick(p.id),
       el('div', 'pname', p.en, zh(p.zh)),

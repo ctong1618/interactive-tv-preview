@@ -2,7 +2,9 @@
    Light surfaces on purpose: the TV stands in a bright spot with strong reflections. */
 :root{
   --ink:#16191c; --muted:#4d555d; --blue:#2f2f96; --blue-dark:#23236f; --tint:#e3e6f2; --line:#c6cbe0; --red:#a82329; --gold:#e6ae2e;
-  --m-bld:#4a5bb5; --m-green:#b4cd94; --m-path:#f3efe0; --m-court:#cdd6e6; --m-line:#fff; --m-label:#fff;
+  --m-bld:#5961b8; --m-green:#a9c47c; --m-path:#fbf6e6; --m-court:#c3d5e0; --m-line:#fff; --m-label:#fff;
+  --m-coral:#f26d6a; --m-cream:#ece6d2; --m-sand:#d8c483; --m-water:#bcd3e4; --m-tree:#86ae5b; --m-tree2:#c6dc98;
+  --m-shadow:rgba(40,44,110,.16);
   --head:'Inter Tight','Noto Sans SC','Microsoft YaHei',sans-serif;
   --body:Inter,'Noto Sans SC','Microsoft YaHei',sans-serif;
 }
@@ -176,6 +178,9 @@ div.person{background:#fff;border-radius:16px;overflow:hidden}
 .here{pointer-events:none}
 .here rect{fill:var(--ink)}
 .here text{font:700 19px var(--body);fill:#fff}
+.here text.zh{font-size:18px;font-weight:600}
+.here .link{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:5 4;fill:none}
+.here .dot{fill:var(--ink)}
 .places{display:flex;flex-direction:column;gap:10px}
 .place{background:#fff;border-radius:14px;padding:16px 24px;border-left:10px solid #fff}
 .place:active{background:#f2f3fb}
