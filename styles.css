@@ -189,5 +189,43 @@ div.person{background:#fff;border-radius:16px;overflow:hidden}
 .pname span{color:var(--blue);font-weight:600;margin-left:14px}
 .pinfo{font-size:26px;line-height:1.3;color:var(--muted);margin-top:4px}
 
+/* Our People: "Find by Class" in the last space */
+.depts .tile.find{background:#fff;box-shadow:inset 0 0 0 3px var(--blue)}
+
+/* My Class: choose a class */
+.levels{flex:1;min-height:0;display:grid;grid-template-rows:repeat(4,1fr);gap:20px}
+.level{display:grid;grid-template-columns:270px 1fr;gap:20px;min-height:0}
+.lname{background:var(--blue);color:#fff;border-radius:16px;display:flex;flex-direction:column;justify-content:center;padding:0 34px;font:600 28px/1.2 var(--head)}
+.lname .zh{font:700 52px/1.15 var(--head)}
+.cbtns{display:grid;grid-template-columns:repeat(9,1fr);gap:16px}
+.cbtn{background:#fff;border-radius:16px;text-align:center;font:700 56px var(--head);font-variant-numeric:tabular-nums;transition:transform .12s,background .12s}
+.cbtn:active{transform:scale(.96);background:#f2f3fb}
+
+/* My Class: one class */
+.klass{flex:1;min-height:0;display:grid;grid-template-columns:600px 1fr;gap:36px}
+.klass h2{font:700 36px/1.2 var(--head);margin-bottom:18px;flex:none}
+.klass h2 span{color:var(--blue);font-weight:600;margin-left:14px}
+.form,.subjects{display:flex;flex-direction:column;min-height:0}
+.form .card{flex:1;min-height:0}
+.form .card+.card{margin-top:20px}
+.form .ph{width:240px}
+.form .name{font-size:40px}
+.form .role{font-size:27px}
+.srows{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,1fr);gap:14px 18px}
+.srows .ph{width:88px}
+.srows .name{font-weight:700;font-size:30px;margin-top:4px}
+.subj{font-size:24px;color:var(--muted)}
+.subj span{color:var(--blue);margin-left:10px}
+.row.none{background:#f1f2f8}
+.row.none .name{color:var(--muted);font-weight:500}
+
+/* Our Community */
+.community{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.community .tile{justify-content:flex-start;padding:44px 48px}
+.community .zh{font-size:72px}
+.community .en{font-size:46px}
+.community .note{font-size:30px}
+.community .cpic{flex:none;height:400px;margin:-20px -24px 36px;border-radius:12px;background:#cdd2e4;display:grid;place-items:center;font:600 30px var(--head);color:#6b7290}
+
 /* Public preview only */
 #sample{position:absolute;right:24px;bottom:44px;background:var(--red);color:#fff;font:600 24px var(--body);padding:8px 18px;border-radius:8px;pointer-events:none}

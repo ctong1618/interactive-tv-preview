@@ -35,6 +35,28 @@ const LINK_WORDS = ['bte', 'binte', 'bin'];
 const underLetter = (word, letter) => !LINK_WORDS.includes(word) && word.startsWith(letter);
 const hasLetter = (p, letter) => p.name.split(' ').some(w => underLetter(w, letter));
 
+// ---- Classes: form teachers and subject teachers ----
+const SUBJECT_ZH = {};
+for (const list of Object.values(SAMPLE_SUBJECTS)) for (const [en, chinese] of list) SUBJECT_ZH[en] = chinese;
+const byName = name => DIRECTORY.find(p => p.name === name);
+
+// Until the real list arrives, each class gets made-up teachers, the same ones every time.
+function sampleClass(c) {
+  const teaches = p => !/Engineer|Manager/.test(p.role);  // leave out support staff such as IT
+  const n = Number(c), pick = (all, k) => { const list = all.filter(teaches); return list.length ? list[(n * 7 + k * 13) % list.length] : null; };
+  const staff = DIRECTORY.filter(p => p.dept.id !== 'leaders' && teaches(p));
+  return {
+    sample: true,
+    form: [staff[(n * 7) % staff.length], staff[(n * 7 + 29) % staff.length]],
+    subjects: SAMPLE_SUBJECTS[c < '300' ? 'lower' : 'upper'].map(([en, , dept], k) => [en, pick(STAFF[dept], k)]),
+  };
+}
+function classInfo(c) {
+  const real = CLASS_TEACHERS[c];
+  if (!real) return sampleClass(c);
+  return { form: real.form.map(byName).filter(Boolean), subjects: real.subjects.map(([s, name]) => [s, byName(name)]) };
+}
+
 // Shows photos/first-last.jpg if it exists, otherwise a neutral outline.
 function photo(p) {
   const box = el('div', 'ph');
@@ -98,12 +120,13 @@ const SCREENS = {
       el('div', 'homegrid',
         tile('big', 'Our People', '教职员', 'School leaders and departments', 'people'),
         mapTile(),
+        tile('', 'My Class', '我的班级', 'Find your form and subject teachers', 'classes'),
         tile('', 'Staff Directory', '教职员名录', 'Find someone by name', 'directory'),
         tile('', 'Award Winners', '得奖者', 'MOE Service Excellence Award', 'group', 'msea'),
+        tile('', 'Our Community', '社区伙伴', 'Advisory Committee, Alumni and Parents', 'community'),
         tile('', 'Corporate Video', '学校短片', '', 'video'),
-        tile('', 'School Advisory Committee', '咨询委员会', '', 'group', 'sac'),
-        tile('', 'Alumni Association', '校友会', '', 'alumni'),
-        tile('', 'Parent Support Group', '家长支援组', '', 'group', 'psg')),
+        tile('soon', 'Exam Seating', '考场座位', 'Coming later', 'soon',
+          { en: 'Exam Seating', zh: '考场座位', detail: 'Students will find their exam seat here' })),
       el('div', 'today', el('b', '', 'Today ', zh('今日')), 'Planned for later: notices, events and exam seating'),
     ];
   },
@@ -114,8 +137,49 @@ const SCREENS = {
       el('div', 'depts', ...DEPARTMENTS.map(d =>
         button('tile' + (d.people.length ? '' : ' soon'), () => go('dept', d),
           zh(d.zh, 'div', 'zh'), el('div', 'en', d.en),
-          el('div', 'note', d.people.length ? d.people.length + ' staff' : 'Coming soon')))),
+          el('div', 'note', d.people.length ? d.people.length + ' staff' : 'Coming soon'))),
+        button('tile find', () => go('classes'), zh('按班级查找', 'div', 'zh'), el('div', 'en', 'Find by Class'),
+          el('div', 'note', 'Form and subject teachers'))),
     ];
+  },
+
+  classes() {
+    return [
+      heading('My Class', '我的班级', 'Touch your class to see your teachers'),
+      el('div', 'levels', ...LEVELS.map(l => el('div', 'level',
+        el('div', 'lname', zh(l.zh, 'div', 'zh'), el('div', '', l.en)),
+        el('div', 'cbtns', ...l.classes.map(c => button('cbtn', () => go('myclass', c), c)))))),
+    ];
+  },
+
+  myclass(c) {
+    const info = classInfo(c);
+    const subject = s => el('div', 'subj', s, SUBJECT_ZH[s] && zh(SUBJECT_ZH[s]));
+    const row = ([s, p]) => p
+      ? button('row', () => go('person', p), photo(p), el('div', 'txt', subject(s), el('div', 'name', fullName(p))))
+      : el('div', 'row none', el('div', 'txt', subject(s), el('div', 'name', 'To be added')));
+    return [
+      heading('Class ' + c, c + '班', info.sample ? 'Sample teachers for this preview' : ''),
+      el('div', 'klass',
+        el('div', 'form', el('h2', '', 'Form Teachers', zh('班主任')), ...info.form.map(p => card(p, () => go('person', p)))),
+        el('div', 'subjects', el('h2', '', 'Subject Teachers', zh('科任老师')), el('div', 'srows', ...info.subjects.map(row)))),
+    ];
+  },
+
+  community() {
+    const tile = (en, chinese, note, name, arg) =>
+      button('tile', () => go(name, arg), el('div', 'cpic', 'Group photo'), zh(chinese, 'div', 'zh'), el('div', 'en', en), el('div', 'note', note));
+    return [
+      heading('Our Community', '社区伙伴'),
+      el('div', 'community',
+        tile('School Advisory Committee', '咨询委员会', GROUPS.sac.people.length + ' members', 'group', 'sac'),
+        tile('Alumni Association', '校友会', ALUMNI.sub, 'alumni'),
+        tile('Parent Support Group', '家长支援组', GROUPS.psg.people.length + ' members', 'group', 'psg')),
+    ];
+  },
+
+  soon(x) {
+    return [heading(x.en, x.zh), notYet('Coming later', '稍后推出', x.detail)];
   },
 
   dept(d) {

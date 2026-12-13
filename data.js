@@ -119,3 +119,26 @@ const ALUMNI = { en: 'Alumni Association', zh: '校友会', sub: '11th Executive
     ["Mr Glenn Hong Zi Xuan", 'Vice President'], ["Mdm Hema Subramaniam", 'Public Relations'], ["Mr Jerome Kee Wei Kiat", 'Committee Member'],
   ]],
 ]};
+
+// Classes by level. CLASS_TEACHERS will hold the real list, one entry per class:
+//   '101': { form: ['Name', 'Name'], subjects: [['English', 'Name'], ['Mathematics', 'Name'], ...] }
+// Names must match DEPARTMENTS. Until then the preview makes sample teachers for every class.
+const LEVELS = [
+  { en: 'Secondary 1', zh: '中一', classes: ['101', '102', '103', '104', '105', '106', '107', '108'] },
+  { en: 'Secondary 2', zh: '中二', classes: ['201', '202', '203', '204', '205', '206', '207', '208'] },
+  { en: 'Secondary 3', zh: '中三', classes: ['301', '302', '303', '304', '305', '306', '307', '308', '309'] },
+  { en: 'Secondary 4', zh: '中四', classes: ['401', '402', '403', '404', '405', '406', '407', '408', '409'] },
+];
+const CLASS_TEACHERS = {};
+
+// Subjects for the sample, with the department that teaches each one and its Chinese name.
+const SAMPLE_SUBJECTS = {
+  lower: [['English Language', '英文', 'english'], ['Chinese Language', '华文', 'mother-tongue'], ['Mathematics', '数学', 'mathematics'],
+    ['Science', '科学', 'science'], ['Geography', '地理', 'humanities'], ['History', '历史', 'humanities'],
+    ['Literature', '文学', 'humanities'], ['Art', '美术', 'aesthetics'], ['Music', '音乐', 'aesthetics'],
+    ['Physical Education', '体育', 'pe'], ['Computing', '电脑', 'ict']],
+  upper: [['English Language', '英文', 'english'], ['Chinese Language', '华文', 'mother-tongue'], ['Mathematics', '数学', 'mathematics'],
+    ['Additional Mathematics', '高级数学', 'mathematics'], ['Physics', '物理', 'science'], ['Chemistry', '化学', 'science'],
+    ['Geography', '地理', 'humanities'], ['History', '历史', 'humanities'], ['Art', '美术', 'aesthetics'],
+    ['Physical Education', '体育', 'pe'], ['Computing', '电脑', 'ict']],
+};
