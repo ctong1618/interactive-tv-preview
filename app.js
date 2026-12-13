@@ -97,6 +97,7 @@ const SCREENS = {
       el('div', 'top', school(), clock()),
       el('div', 'homegrid',
         tile('big', 'Our People', '教职员', 'School leaders and departments', 'people'),
+        mapTile(),
         tile('', 'Staff Directory', '教职员名录', 'Find someone by name', 'directory'),
         tile('', 'Award Winners', '得奖者', 'MOE Service Excellence Award', 'group', 'msea'),
         tile('', 'Corporate Video', '学校短片', '', 'video'),
@@ -165,6 +166,31 @@ const SCREENS = {
       el('div', 'alumni', el('div', 'frame', 'Group photo', el('small', '', 'To be added')), list)];
   },
 
+  map(selected) {
+    const pick = id => { here().arg = id; render(); };
+    const svg = mapDrawing();
+    for (const p of PLACES) {
+      const pin = svgEl('g', { class: 'pin' + (p.id === selected ? ' sel' : ''), transform: `translate(${p.pin[0]} ${p.pin[1]})` });
+      pin.append(svgEl('circle', { class: 'hit', cx: 0, cy: -22, r: 30 }),
+        svgEl('path', { class: 'drop', d: 'M0,0 C-8,-11 -13,-17 -13,-25 A13,13 0 1 1 13,-25 C13,-17 8,-11 0,0 Z' }),
+        svgEl('circle', { class: 'hole', cx: 0, cy: -25, r: 5 }));
+      pin.addEventListener('click', () => pick(p.id));
+      svg.append(pin);
+    }
+    const here_ = PLACES.find(p => p.id === MAP_HERE);
+    if (here_) {
+      const [x, y] = here_.pin, mark = svgEl('g', { class: 'here', transform: `translate(${x + 24} ${y + 24})` });
+      const label = svgEl('text', { x: 10, y: 26 });
+      label.textContent = 'You are here 您在这里';
+      mark.append(svgEl('rect', { width: 224, height: 38, rx: 8 }), label);
+      svg.append(mark);
+    }
+    const list = el('div', 'places', ...PLACES.map(p => button('place' + (p.id === selected ? ' sel' : ''), () => pick(p.id),
+      el('div', 'pname', p.en, zh(p.zh)),
+      p.id === selected && el('div', 'pinfo', ...(p.lines.length ? p.lines : ['Details to be added']).map(t => el('div', '', t))))));
+    return [heading('Campus Map', '校园地图', 'Touch a pin or a place'), el('div', 'campus', el('div', 'mapbox', svg), list)];
+  },
+
   video() {
     // Plays corporate-video.mp4 from this folder, if it is there.
     const box = el('div', 'player'), v = el('video');
@@ -177,6 +203,23 @@ const SCREENS = {
     return [heading('Corporate Video', '学校短片'), box];
   },
 };
+
+// ---- Campus map ----
+function svgEl(tag, attrs = {}) {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  return e;
+}
+function mapDrawing() {
+  const svg = svgEl('svg', { viewBox: '0 0 1000 560', 'aria-label': 'Campus map' });
+  svg.innerHTML = MAP_DRAWING;  // our own drawing from map.js, never fetched text
+  return svg;
+}
+function mapTile() {
+  const t = button('tile map-tile', () => go('map'), el('div', 'mini', mapDrawing()),
+    zh('校园地图', 'div', 'zh'), el('div', 'en', 'Campus Map'), el('div', 'note', 'Find your way around'));
+  return t;
+}
 
 function school() {
   const img = el('img');
@@ -198,7 +241,7 @@ function render() {
   if (oldVideo) { oldVideo.onended = oldVideo.onerror = null; oldVideo.pause(); }
   pager = null;
   screen.replaceChildren(...SCREENS[place.name](place.arg));
-  screen.className = place.name === 'person' ? '' : place.name;
+  screen.className = 's-' + place.name;  // e.g. s-home, so it can't clash with other class names
   // Fade only when the screen changes, not when turning a page or choosing a letter.
   if (shown !== place.name) { void screen.offsetWidth; screen.classList.add('in'); }
   shown = place.name;

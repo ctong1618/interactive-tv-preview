@@ -1,7 +1,8 @@
 /* Drawn on a fixed 1920 x 1080 stage that app.js scales to the screen.
    Light surfaces on purpose: the TV stands in a bright spot with strong reflections. */
 :root{
-  --ink:#16191c; --muted:#4d555d; --blue:#2f2f96; --blue-dark:#23236f; --tint:#e3e6f2; --line:#c6cbe0; --red:#a82329;
+  --ink:#16191c; --muted:#4d555d; --blue:#2f2f96; --blue-dark:#23236f; --tint:#e3e6f2; --line:#c6cbe0; --red:#a82329; --gold:#e6ae2e;
+  --m-bld:#4a5bb5; --m-green:#b4cd94; --m-path:#f3efe0; --m-court:#cdd6e6; --m-line:#fff; --m-label:#fff;
   --head:'Inter Tight','Noto Sans SC','Microsoft YaHei',sans-serif;
   --body:Inter,'Noto Sans SC','Microsoft YaHei',sans-serif;
 }
@@ -10,7 +11,8 @@ html,body{height:100%;overflow:hidden;background:#cfd3e3}
 body{font-family:var(--body);color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;border:0;background:none;text-align:left;padding:0;cursor:pointer}
 button:focus-visible{outline:6px solid var(--red);outline-offset:-6px}
-svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg{flex:none}
+#nav svg,.begin svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 [hidden]{display:none!important}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--tint);display:flex;flex-direction:column}
 #screen{flex:1;min-height:0;display:flex;flex-direction:column;padding:44px 64px 36px}
@@ -30,7 +32,7 @@ h1 span{color:var(--blue);font-weight:600;letter-spacing:0;margin-left:20px;whit
 .tile:active,button.card:active,.row:active{transform:scale(.975);background:#f2f3fb}
 
 /* Welcome */
-#screen.welcome{padding:0}
+#screen.s-welcome{padding:0}
 .hello{flex:1;display:grid;grid-template-columns:1100px 1fr;background:#fff}
 .hello .pic{background:url(campus.jpg) center/cover}
 .hello .side{display:flex;flex-direction:column;padding:64px 64px 72px}
@@ -46,23 +48,28 @@ h1 span{color:var(--blue);font-weight:600;letter-spacing:0;margin-left:20px;whit
 /* Home */
 .clock{text-align:right;font:700 60px/1 var(--head);font-variant-numeric:tabular-nums;white-space:nowrap}
 .clock small{display:block;font:500 28px/1.2 var(--body);margin-top:8px}
-.homegrid{flex:1;min-height:0;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:24px}
+.homegrid{flex:1;min-height:0;display:grid;grid-template-columns:1.12fr 1.12fr 1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:24px}
 .tile{display:flex;flex-direction:column;padding:32px 36px}
-.tile .zh{font:700 56px/1.2 var(--head);color:var(--blue)}
+.tile .zh{font:700 46px/1.2 var(--head);color:var(--blue);white-space:nowrap}
 .tile .en{font:600 36px/1.2 var(--head);margin-top:10px}
 .tile .note{font-size:26px;line-height:1.35;color:var(--muted);margin-top:12px}
 .tile.big{justify-content:flex-end;grid-row:1/3;background:var(--blue);color:#fff}
-.tile.big .zh{color:#fff;font-size:124px}
-.tile.big .en{font-size:60px}
+.tile.big .zh{color:#fff;font-size:84px}
+.tile.big .en{font-size:52px}
 .tile.big .note{color:#e3e6f2;font-size:30px}
 .tile.big:active{background:var(--blue-dark)}
+.map-tile{grid-row:1/3;justify-content:flex-end;padding-top:24px}
+.map-tile .mini{flex:1;min-height:0;display:flex;align-items:center;margin:0 -12px 12px}
+.map-tile .mini svg{width:100%;height:auto;border-radius:10px;background:var(--m-path)}
+.map-tile .zh{font-size:58px}
+.map-tile .en{font-size:44px}
 .today{flex:none;margin-top:24px;border:3px dashed #8f97bd;border-radius:16px;padding:22px 36px;font-size:30px;color:var(--muted);display:flex;gap:28px;align-items:baseline}
 .today b{font:700 36px var(--head);color:var(--ink);white-space:nowrap}
 
 /* Our People: School Leaders, then departments */
 .depts{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:.7fr 1fr 1fr;gap:24px}
 .depts .tile{padding:26px 28px}
-.depts .zh{font-size:46px}
+.depts .zh{font-size:44px}
 .depts .en{font-size:32px}
 .depts .note{margin-top:auto}
 .depts .tile:first-child{grid-column:1/-1;background:var(--blue);color:#fff;flex-direction:row;align-items:center;justify-content:flex-start;gap:36px;padding:0 44px}
@@ -126,7 +133,6 @@ div.person{background:#fff;border-radius:16px;overflow:hidden}
 
 /* Alumni, video and "coming soon" */
 .alumni{flex:1;min-height:0;display:grid;grid-template-columns:1fr 720px;gap:32px}
-#screen.alumni{display:flex;gap:0}
 .frame{flex:1;border-radius:16px;background:#cdd2e4;display:grid;place-content:center;text-align:center;gap:14px;font:600 42px/1.3 var(--head);padding:40px}
 .frame small{font:500 30px/1.4 var(--body);color:#39414a}
 .list{background:#fff;border-radius:16px;padding:20px 36px;display:flex;flex-direction:column;justify-content:space-between}
@@ -154,5 +160,28 @@ div.person{background:#fff;border-radius:16px;overflow:hidden}
 #idle b span{color:var(--blue)}
 #left{font:700 120px/1 var(--head);color:var(--red);font-variant-numeric:tabular-nums}
 
+/* Campus map */
+.campus{flex:1;min-height:0;display:grid;grid-template-columns:1fr 520px;gap:28px}
+.mapbox{background:var(--m-path);border-radius:16px;display:flex;align-items:center;overflow:hidden}
+.mapbox svg{width:100%;height:auto;display:block}
+.map-label{font:700 17px var(--body);fill:var(--m-label);letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
+.map-label.dark{fill:var(--ink)}
+.pin{cursor:pointer}
+.pin .hit{fill:transparent;stroke:none}
+.pin .drop{fill:#fff;stroke:var(--blue-dark);stroke-width:2.5;transform:scale(1.35)}
+.pin .hole{fill:var(--blue);transform:scale(1.35)}
+.pin.sel .drop{fill:var(--red);stroke:#fff}
+.pin.sel .hole{fill:#fff}
+.here{pointer-events:none}
+.here rect{fill:var(--ink)}
+.here text{font:700 19px var(--body);fill:#fff}
+.places{display:flex;flex-direction:column;gap:10px}
+.place{background:#fff;border-radius:14px;padding:16px 24px;border-left:10px solid #fff}
+.place:active{background:#f2f3fb}
+.place.sel{border-left-color:var(--red)}
+.pname{font:700 32px/1.2 var(--head)}
+.pname span{color:var(--blue);font-weight:600;margin-left:14px}
+.pinfo{font-size:27px;line-height:1.35;color:var(--muted);margin-top:8px}
+
 /* Public preview only */
-#sample{position:absolute;left:50%;transform:translateX(-50%);bottom:44px;background:var(--red);color:#fff;font:600 24px var(--body);padding:8px 18px;border-radius:8px;pointer-events:none}
+#sample{position:absolute;right:24px;bottom:44px;background:var(--red);color:#fff;font:600 24px var(--body);padding:8px 18px;border-radius:8px;pointer-events:none}
