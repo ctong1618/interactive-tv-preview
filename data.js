@@ -83,7 +83,6 @@ const DEPARTMENTS = [
     ["Mr", "Raymond Hew Teck Seng", 'Desktop Engineer'],
     ["Ms", "Stephanie Ow Jia Min", 'Desktop Engineer'],
   ]},
-  { id: 'allied', en: 'Allied Educators', zh: '辅助教育人员', people: [] },
   { id: 'admin', en: 'Executive & Administrative Staff', zh: '行政人员', people: [] },
 ];
 
