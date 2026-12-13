@@ -166,6 +166,7 @@ div.person{background:#fff;border-radius:16px;overflow:hidden}
 .mapbox svg{width:100%;height:auto;display:block}
 .map-label{font:700 17px var(--body);fill:var(--m-label);letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
 .map-label.dark{fill:var(--ink)}
+.map-label.small{font-size:14px}
 .pin{cursor:pointer}
 .pin .hit{fill:transparent;stroke:none}
 .pin .drop{fill:#fff;stroke:var(--blue-dark);stroke-width:2.5;transform:scale(1.35)}

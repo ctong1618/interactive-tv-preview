@@ -179,7 +179,7 @@ const SCREENS = {
     }
     const here_ = PLACES.find(p => p.id === MAP_HERE);
     if (here_) {
-      const [x, y] = here_.pin, mark = svgEl('g', { class: 'here', transform: `translate(${x + 24} ${y + 24})` });
+      const [x, y] = here_.pin, mark = svgEl('g', { class: 'here', transform: `translate(${x - 112} ${y + 46})` });
       const label = svgEl('text', { x: 10, y: 26 });
       label.textContent = 'You are here 您在这里';
       mark.append(svgEl('rect', { width: 224, height: 38, rx: 8 }), label);
